@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jewellery shop concept demo</title>
+<meta name="description" content="Concept demo of an online jewellery shop: design a ring in live 3D, buy ready-made pieces, or send a brief for a custom one.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4b0d22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234b0d22'/%3E%3Ccircle cx='16' cy='19' r='7' fill='none' stroke='%23e9bd6a' stroke-width='2.6'/%3E%3Cpath d='M16 13l-4-4 2-3h4l2 3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+<p class="note">Concept demo with sample pieces and prices. No orders are taken.</p>
+
+<header>
+  <a class="brand" href="#design" data-brand>Ottoline</a>
+  <nav aria-label="Main">
+    <a href="#design">Design a ring</a>
+    <a href="#shop">Shop</a>
+    <a href="#custom">Custom orders</a>
+    <a href="#size">Ring size</a>
+  </nav>
+  <button id="bagBtn" class="bagbtn" type="button" aria-haspopup="dialog">Bag <span id="bagCount">0</span></button>
+</header>
+
+<main>
+<section class="designer" id="design" aria-labelledby="h1">
+  <canvas id="ring" tabindex="0" role="img" aria-label="Live view of the ring you are designing"></canvas>
+  <div class="intro">
+    <h1 id="h1">Design your ring and turn it in the light</h1>
+    <p id="hint">Drag to rotate. Each choice changes the ring and its price.</p>
+  </div>
+  <form id="designer" class="panel" autocomplete="off">
+    <fieldset><legend>Metal</legend><div class="opts" id="fMetal"></div></fieldset>
+    <fieldset><legend>Stone</legend><div class="opts" id="fStone"></div></fieldset>
+    <fieldset><legend>Cut</legend><div class="opts" id="fCut"></div></fieldset>
+    <div class="two">
+      <label for="carat">Stone size <output id="caratOut">1.0 ct</output><input id="carat" type="range" min=".3" max="2" step=".1" value="1"></label>
+      <label for="band">Band width <output id="bandOut">2.2 mm</output><input id="band" type="range" min="1.6" max="4" step=".2" value="2.2"></label>
+    </div>
+    <label class="check" for="pave"><input id="pave" type="checkbox"> Set small diamonds along the band</label>
+    <div class="two">
+      <label for="engrave">Engraving inside<input id="engrave" type="text" maxlength="22" placeholder="A date or a few words"></label>
+      <label for="ringSize">Ring size (EU)<select id="ringSize"></select></label>
+    </div>
+    <div class="buy">
+      <p><strong id="price">€0</strong><span id="lead">Made to order in 4 weeks</span></p>
+      <button class="primary" type="submit">Add to bag</button>
+    </div>
+  </form>
+</section>
+
+<section class="band" id="shop" aria-labelledby="h2shop">
+  <div class="headrow">
+    <h2 id="h2shop">Ready to wear, ready to send</h2>
+    <div class="filters">
+      <div class="chips" id="kinds" role="group" aria-label="Type of piece"></div>
+      <label for="fmetal2">Metal<select id="fmetal2"><option value="">Any metal</option><option value="yellow">Yellow gold</option><option value="rose">Rose gold</option><option value="platinum">Platinum</option></select></label>
+      <label for="sort">Sort<select id="sort"><option value="">Featured</option><option value="up">Price, low to high</option><option value="down">Price, high to low</option></select></label>
+    </div>
+  </div>
+  <ul class="grid" id="grid"></ul>
+  <p id="empty" hidden>Nothing matches that yet. Try another metal, or <a href="#custom">ask us to make it</a>.</p>
+</section>
+
+<section class="custom" id="custom" aria-labelledby="h2custom">
+  <div class="steps">
+    <h2 id="h2custom">Something only you could have asked for</h2>
+    <p>Bring a sketch, an inherited stone or just an idea. You approve the design before any metal is cut.</p>
+    <ol>
+      <li><b>Week 1</b><span>We talk through your idea and send two or three sketches.</span></li>
+      <li><b>Week 2</b><span>You see the chosen design in 3D and agree a fixed price.</span></li>
+      <li><b>Weeks 3 to 5</b><span>Casting, setting and polishing, with photos from the bench.</span></li>
+      <li><b>Week 6</b><span>Insured delivery in its box, with a first resize included.</span></li>
+    </ol>
+  </div>
+  <form id="brief" novalidate>
+    <label for="bName">Your name<input id="bName" required autocomplete="off"></label>
+    <label for="bMail">Email<input id="bMail" type="email" required autocomplete="off"></label>
+    <label for="bPiece">What should we make?<select id="bPiece"><option>Engagement ring</option><option>Wedding bands</option><option>Pendant or necklace</option><option>Earrings</option><option>Remodel a piece I own</option></select></label>
+    <label for="bDate">Needed by<input id="bDate" type="date"></label>
+    <label class="wide" for="bBudget">Budget <output id="bBudgetOut">€1,500</output><input id="bBudget" type="range" min="300" max="6000" step="100" value="1500"></label>
+    <label class="wide" for="bText">Tell us about it<textarea id="bText" rows="4" required></textarea></label>
+    <label class="wide file" for="bFile">Add a sketch or photo<input id="bFile" type="file" accept="image/*"></label>
+    <img id="bPrev" alt="Your attached picture" hidden>
+    <button class="primary wide" type="submit">Send my brief</button>
+    <p class="wide msg" id="bMsg" role="status"></p>
+  </form>
+</section>
+
+<section class="band sizer" id="size" aria-labelledby="h2size">
+  <div>
+    <h2 id="h2size">Find your ring size on this screen</h2>
+    <p>Hold a bank card against the outline and drag until they match. Then lay a ring that fits you on the circle and adjust it to the inside edge.</p>
+    <label for="cardW">Match the card<input id="cardW" type="range" min="180" max="480" value="324"></label>
+    <label for="diam">Match the ring<input id="diam" type="range" min="14" max="22" step=".05" value="16.55"></label>
+    <dl id="sizes"></dl>
+    <button type="button" class="ghost" id="useSize">Use this size in the designer</button>
+  </div>
+  <div class="rule"><div id="card"><span>Bank card, 85.6 mm wide</span><i id="circle"></i></div></div>
+</section>
+</main>
+
+<footer>
+  <div>
+    <a class="brand" href="#design" data-brand>Ottoline</a>
+    <p>Sample shop built to show how ready-made and custom pieces can sell side by side.</p>
+  </div>
+  <div><h3>Delivery</h3><p>Insured and signed for. Free across the EU over €500.</p></div>
+  <div><h3>Returns</h3><p>30 days on ready-made pieces. One free resize on custom rings.</p></div>
+  <div><h3>For the shop owner</h3><p>Change prices and stock yourself, with no code.</p><button type="button" class="ghost light" id="ownerBtn">Try the owner view</button></div>
+</footer>
+
+<dialog id="bag" class="drawer" aria-labelledby="bagH">
+  <form method="dialog"><h2 id="bagH">Your bag</h2><button aria-label="Close bag">Close</button></form>
+  <ul id="bagList"></ul>
+  <div class="total"><p><span>Total, VAT included</span><strong id="bagTotal">€0</strong></p><p id="ship"></p><button type="button" class="primary" id="checkout">Go to checkout</button><p class="msg" id="coMsg" role="status"></p></div>
+</dialog>
+
+<dialog id="view" aria-labelledby="vName"><form method="dialog"><button aria-label="Close">Close</button></form><div id="viewBody"></div></dialog>
+
+<dialog id="owner" aria-labelledby="oH">
+  <form method="dialog"><h2 id="oH">Owner view</h2><button>Close</button></form>
+  <p>Edit a price or stock number and the shop behind this window updates. In the live site this sits behind your login.</p>
+  <div class="scroll"><table><thead><tr><th>Piece</th><th>Price (€)</th><th>In stock</th></tr></thead><tbody id="oRows"></tbody></table></div>
+</dialog>
+
+<script src="jewel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
